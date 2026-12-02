@@ -35,14 +35,17 @@ A Flask implementation is also retained as an experimental prototype; it is not 
 - HTML, CSS, JavaScript and Bootstrap 5 for the interface
 - Flask for the alternative prototype
 
-## Important notes
+## Important notes and limitations
 
 - The original PDF, generated database files and SQL dumps are not included. They may contain third-party copyrighted material or derived question-bank data; only distribute them when you have the right to do so.
 - Configure database credentials through server-side environment/configuration values. Never commit production credentials.
-- The OCR script currently initializes the SQLite database by deleting an existing database at its configured output path. Back up any database before running it.
-- The extracted dataset and quiz results should be checked before relying on them for exam preparation.
+- The OCR script currently assumes a 773-page input and uses Windows-specific Poppler/Tesseract paths that must be configured for the machine running it.
+- The OCR script recreates its configured SQLite output database. Back up existing data before running it.
+- In the recovered answer-marking script, answer A is marked as correct for every question. This is a dataset-specific assumption, not a general answer-validation algorithm. Verify the source data before relying on the results.
+- The extracted dataset and quiz results should be checked before being used for exam preparation.
 - The PHP/JavaScript application was used as the hosted version; the Flask code is retained separately as a prototype.
+- For a production deployment, validate and cap request parameters on the server and ensure correct answers are not exposed to clients before quiz submission.
 
 ## Documentation
 
-See [docs/architecture.md](docs/architecture.md) for the component overview and data flow.
+See [docs/architecture.md](docs/architecture.md) for the component overview, data flow, and operational considerations.
